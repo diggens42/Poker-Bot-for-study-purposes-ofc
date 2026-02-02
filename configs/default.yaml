@@ -1,0 +1,18 @@
+engine:
+  seats: 6
+  blinds:
+    small: 0.5
+    big: 1.0
+  starting_stack_bb: 100
+  rake:
+    enabled: true
+    percent: 0.05
+    cap_bb: 1.0
+    drop_bb: 0.0
+
+logging:
+  enabled: true
+  output_dir: "replays"
+
+seeds:
+  base: 12345

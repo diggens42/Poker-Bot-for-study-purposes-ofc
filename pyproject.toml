@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling==1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pokerbot"
+version = "0.1.0"
+description = "Sandbox-only NLHE poker bot for research"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Research Team" }]
+keywords = ["poker", "nlhe", "reinforcement learning", "simulation"]
+dependencies = [
+  "typer==0.12.3",
+  "pyyaml==6.0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==8.3.3",
+  "ruff==0.6.9",
+  "mypy==1.11.2",
+  "pre-commit==3.8.0",
+  "types-PyYAML==6.0.12.20240808",
+]
+
+[project.scripts]
+pokerbot = "pokerbot.cli.app:app"
+
+[tool.ruff]
+line-length = 100
+indent-width = 4
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_configs = true
+show_error_codes = true
+mypy_path = ["pokerbot"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+python_files = ["test_*.py"]
